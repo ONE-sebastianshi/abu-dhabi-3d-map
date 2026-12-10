@@ -61,6 +61,18 @@ node scripts/validate.mjs
 
 CI runs the same check on every pull request.
 
+## Estimated massing
+
+Big masterplans announce totals (homes, office m², hotels) but not individual buildings. To show their future skyline, `data/massing.geojson` holds **290 estimated blocks** placed on free land inside each plan and sized from the announced programme. They are drawn like other buildings, tagged "推算，非官方设计" in the detail card, and link to their parent masterplan (`parent`).
+
+| Masterplan | Announced programme (source) | Modelled as (estimate) |
+|---|---|---|
+| AlMarkaz ADGM (Modon, Reem north) | 1.3m m²; 14,000+ homes; L'IMAD twin towers 120,000 m² offices; 7 hotels; rail station | L'IMAD towers 70 floors; D12/D13 towers 36/39 floors (Modon World unit data); 40 residential towers 25–45 floors; 8 office towers; 7 hotels; 3 podiums; 2029–2036 |
+| Al Maryah Island expansion (Aldar + Mubadala) | 770,000 m² GFA; 460,000 m² offices; 1,100+ homes; 3 hotels; start 2027 | 6 office towers 35–55 floors; 6 residential towers; 3 hotels; 2 podiums; 2030–2033 |
+| Marsa Al Saadiyat (Aldar) | 6.4m m²; 58,000+ residents; 350-berth marina; Dar Al Funoon; rail station | 70 mid-rise blocks 6–12 floors; 140 villas; 2 hotels; 3 retail blocks; 2028–2035 |
+
+Regenerate or add a masterplan with `tools/massing-generator.js` (runs in the browser console on the map, because it needs the basemap's water, buildings and roads to avoid placing blocks in the sea). When an official plot plan or building list is published, replace the estimated blocks with real entries in `projects.geojson`.
+
 ## Data accuracy
 
 The first dataset (Dec 2026) comes from developer listings and press releases linked in each feature. **Positions are approximate** (placed by hand near the right neighbourhood, not surveyed plots) and most heights are estimates. Masterplan outlines for the Al Maryah expansion and Marsa Al Saadiyat are illustrative. Correct them as official plot data becomes available.

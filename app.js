@@ -1,5 +1,6 @@
 {
   const DATA_URL = 'data/projects.geojson';
+  const MASSING_URL = 'data/massing.geojson';
   const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
   const START_YEAR = 2025;
 
@@ -14,6 +15,8 @@
     mixed: { label: '综合体', color: '#9b51e0' },
     cultural: { label: '文化', color: '#eb5757' },
     hotel: { label: '酒店', color: '#27ae60' },
+    villa: { label: '别墅', color: '#56ccf2' },
+    transport: { label: '交通', color: '#4f4f4f' },
     masterplan: { label: '片区规划', color: '#0b7a75' },
   };
   const STATUS = { completed: '已建成', under_construction: '在建', announced: '已公布', planned: '规划中' };
@@ -44,6 +47,7 @@
       p.center = centroid(f.geometry);
       p.color = (TYPES[p.type] || TYPES.mixed).color;
       p.renderH = p.type === 'masterplan' ? 0 : (p.heightM || (p.floors ? p.floors * 3.8 : 30));
+      if (p.parent) { p.massing = true; p.name = p.name || `推算体块 · ${p.id}`; }
       const geometry = f.geometry.type === 'Point' ? rect(f.geometry.coordinates, p.footprint) : f.geometry;
       return { type: 'Feature', geometry, properties: p };
     });
@@ -55,8 +59,9 @@
     return (p.name + ' ' + (p.developer || '')).toLowerCase().includes(state.q);
   }
 
-  fetch(DATA_URL).then((r) => r.json()).then((fc) => {
-    const feats = prepare(fc);
+  const getJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
+  Promise.all([getJSON(DATA_URL), getJSON(MASSING_URL).catch(() => ({ features: [] }))]).then(([fc, mfc]) => {
+    const feats = prepare(fc).concat(prepare(mfc));
     const byId = Object.fromEntries(feats.map((f) => [f.properties.id, f]));
     const maxYear = Math.max(...feats.map((f) => f.properties.completionYear));
     state.year = Math.min(Math.max(state.year, START_YEAR), maxYear);
@@ -83,7 +88,9 @@
       const shown = feats.filter((f) => visible(f.properties));
       const built = shown.filter((f) => f.properties.completionYear <= state.year);
       const future = shown.filter((f) => f.properties.completionYear > state.year);
-      $('count').textContent = `${state.year} 年底前建成 ${built.filter((f) => f.properties.type !== 'masterplan').length} 个项目，另有 ${future.length} 个在后续年份`;
+      const named = (l) => l.filter((f) => !f.properties.massing && f.properties.type !== 'masterplan').length;
+      const mass = (l) => l.filter((f) => f.properties.massing).length;
+      $('count').textContent = `${state.year} 年底前：${named(built)} 个已公布项目 + ${mass(built)} 栋推算体块建成；之后还有 ${named(future)} 个项目、${mass(future)} 栋体块`;
       if (map.getSource('built')) {
         const isBld = (f) => f.properties.type !== 'masterplan';
         map.getSource('built').setData(fcOf(built.filter(isBld)));
@@ -94,7 +101,7 @@
           properties: { name: f.properties.name, built: f.properties.completionYear <= state.year ? 1 : 0, plan: f.properties.type === 'masterplan' ? 1 : 0 },
         }))));
       }
-      const sorted = [...shown].sort((a, b) => a.properties.completionYear - b.properties.completionYear || a.properties.name.localeCompare(b.properties.name));
+      const sorted = shown.filter((f) => !f.properties.massing).sort((a, b) => a.properties.completionYear - b.properties.completionYear || a.properties.name.localeCompare(b.properties.name));
       $('items').innerHTML = sorted.map(({ properties: p }) =>
         `<li tabindex="0" data-id="${esc(p.id)}" class="${p.completionYear > state.year ? 'future' : ''}">
           <span class="dot" style="--c:${p.color}"></span><span class="nm">${esc(p.name)}</span><span class="yr">${esc(p.completionYear)}</span></li>`).join('');
@@ -104,6 +111,25 @@
       const f = byId[id]; if (!f) return;
       const p = f.properties, t = TYPES[p.type] || TYPES.mixed;
       const est = (b) => (b ? '<span class="est">估</span>' : '');
+      if (p.massing) {
+        const par = byId[p.parent]?.properties;
+        $('detail').innerHTML = `
+          <button class="close" type="button" aria-label="关闭">✕</button>
+          <h2>推算体块：${esc(t.label)}</h2>
+          <span class="badge" style="--c:${t.color}">${t.label}</span> <span class="badge" style="--c:#b07d00">推算，非官方设计</span>
+          <dl>
+            <dt>所属规划</dt><dd>${esc(par?.name || p.parent)}</dd>
+            <dt>层数</dt><dd>${esc(p.floors)}${est(true)}</dd>
+            <dt>高度</dt><dd>${esc(p.heightM)} m${est(true)}</dd>
+            <dt>建成年份</dt><dd>${esc(p.completionYear)}${est(true)}</dd>
+          </dl>
+          <p>该规划已公布总量（住宅套数、办公面积、酒店数等），但未公布每栋楼的设计。此体块按公布总量推算并放在规划范围内的空地上，用于展示未来天际线的量感。</p>
+          ${par ? `<button type="button" id="toParent">查看所属规划与来源</button>` : ''}`;
+        $('detail').hidden = false;
+        $('detail').querySelector('.close').onclick = () => { $('detail').hidden = true; };
+        if (par) $('toParent').onclick = () => showDetail(p.parent);
+        return;
+      }
       $('detail').innerHTML = `
         <button class="close" type="button" aria-label="关闭">✕</button>
         <h2>${esc(p.name)}</h2>
