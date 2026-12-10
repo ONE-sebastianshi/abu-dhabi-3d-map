@@ -102,12 +102,13 @@
       "url": "https://www.khl.com/news/37-storey-tower-to-be-built-in-abu-dhabi-s-international-financial-centre/8027980.article"
      }
     ],
-    "notes": "98,000 m² office development; 37 storeys.",
+    "notes": "98,000 m² office development in two towers on a shared podium; 37 storeys (taller tower).",
     "footprint": {
-     "widthM": 45,
-     "depthM": 40,
-     "rotationDeg": 20
-    }
+     "widthM": 92,
+     "depthM": 52,
+     "rotationDeg": 0
+    },
+    "model": "one-maryah"
    }
   },
   {
@@ -925,10 +926,11 @@
     ],
     "notes": "Height is an estimate of the thermal-chimney towers.",
     "footprint": {
-     "widthM": 120,
-     "depthM": 90,
+     "widthM": 150,
+     "depthM": 120,
      "rotationDeg": 0
-    }
+    },
+    "model": "zayed-museum"
    }
   },
   {
@@ -1028,10 +1030,11 @@
     ],
     "notes": "Opening date per Dezeen (Feb 2026); confirm status.",
     "footprint": {
-     "widthM": 140,
-     "depthM": 110,
+     "widthM": 170,
+     "depthM": 130,
      "rotationDeg": 0
-    }
+    },
+    "model": "guggenheim"
    }
   },
   {
@@ -1684,8 +1687,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     54.412,
-     24.5035
+     54.4119,
+     24.5034
     ]
    },
    "properties": {
@@ -1697,8 +1700,8 @@
     "status": "under_construction",
     "completionYear": 2030,
     "completionLabel": "Ground broken Dec 2026; completion not announced (est. 2030)",
-    "floors": 70,
-    "heightM": 260,
+    "floors": 72,
+    "heightM": 290,
     "heightEstimated": true,
     "positionApprox": true,
     "footprint": {
@@ -1716,7 +1719,8 @@
       "url": "https://world.modon.com/abu-dhabi/AlMarkaz/?state=masterplan"
      }
     ],
-    "notes": "Twin office towers, 120,000 m² combined. Floors and height estimated from Modon's skyline render (roughly twice the surrounding 35–45 floor towers)."
+    "notes": "Twin office towers, 120,000 m² combined. Height (~290 m / ~275 m) estimated from Modon's skyline render, where they stand roughly twice the height of the surrounding 35–45 floor towers.",
+    "model": "limad"
    }
   },
   {
@@ -1724,8 +1728,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     54.4128,
-     24.504
+     54.413,
+     24.50345
     ]
    },
    "properties": {
@@ -1737,8 +1741,8 @@
     "status": "under_construction",
     "completionYear": 2030,
     "completionLabel": "Ground broken Dec 2026; completion not announced (est. 2030)",
-    "floors": 70,
-    "heightM": 260,
+    "floors": 68,
+    "heightM": 275,
     "heightEstimated": true,
     "positionApprox": true,
     "footprint": {
@@ -1756,7 +1760,8 @@
       "url": "https://world.modon.com/abu-dhabi/AlMarkaz/?state=masterplan"
      }
     ],
-    "notes": "See L'IMAD Tower 1."
+    "notes": "See L'IMAD Tower 1.",
+    "model": "limad"
    }
   },
   {
@@ -1792,7 +1797,8 @@
       "url": "https://world.modon.com/abu-dhabi/AlMarkaz/?state=masterplan"
      }
     ],
-    "notes": "36 floors, 293 units (1–3BR + 4BR duplexes) per Modon World unit data."
+    "notes": "36 floors, 293 units (1–3BR + 4BR duplexes) per Modon World unit data.",
+    "model": "markaz-residence"
    }
   },
   {
@@ -1828,7 +1834,8 @@
       "url": "https://world.modon.com/abu-dhabi/AlMarkaz/?state=masterplan"
      }
     ],
-    "notes": "39 floors, 319 units (1–3BR + 4BR duplexes) per Modon World unit data."
+    "notes": "39 floors, 319 units (1–3BR + 4BR duplexes) per Modon World unit data.",
+    "model": "markaz-residence"
    }
   },
   {
@@ -1863,7 +1870,8 @@
       "url": "https://www.modon.com/about-modon/media-centre/details/2026/12/07/modon-announces-almarkaz-adgm-a-1.3-million-square-metre-masterplan-breaking-ground-on-limad-towers"
      }
     ],
-    "notes": "High-speed rail station; ~30 min to DIFC Dubai."
+    "notes": "High-speed rail station; ~30 min to DIFC Dubai.",
+    "model": "markaz-station"
    }
   },
   {
@@ -1898,7 +1906,8 @@
       "url": "https://www.mediaoffice.abudhabi/en/crown-prince-news/khaled-bin-mohamed-bin-zayed-witnesses-launch-of-marsa-al-saadiyat-development-project-spanning-64m-sqm-with-investment-value-of-aed100bn/"
      }
     ],
-    "notes": "Theatre district anchor, 6,000+ seats."
+    "notes": "Theatre district anchor, 6,000+ seats.",
+    "model": "dar-al-funoon"
    }
   },
   {
@@ -1934,6 +1943,46 @@
      }
     ],
     "notes": "Underground high-speed rail station; footprint shown is the entrance building."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.41245,
+     24.50262
+    ]
+   },
+   "properties": {
+    "id": "almarkaz-interlock",
+    "name": "Interlock podium (L'IMAD)",
+    "island": "al-reem",
+    "developer": "Modon",
+    "type": "mixed",
+    "status": "under_construction",
+    "completionYear": 2030,
+    "completionLabel": "With L'IMAD Towers (est. 2030)",
+    "heightM": 31,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "model": "interlock",
+    "footprint": {
+     "widthM": 150,
+     "depthM": 60,
+     "rotationDeg": 0
+    },
+    "sources": [
+     {
+      "title": "Modon – AlMarkaz ADGM masterplan announcement (7 Dec 2026)",
+      "url": "https://www.modon.com/about-modon/media-centre/details/2026/12/07/modon-announces-almarkaz-adgm-a-1.3-million-square-metre-masterplan-breaking-ground-on-limad-towers"
+     },
+     {
+      "title": "Modon World – AlMarkaz interactive 3D masterplan",
+      "url": "https://world.modon.com/abu-dhabi/AlMarkaz/?state=masterplan"
+     }
+    ],
+    "notes": "Stacked white lattice blocks with planted terraces at the foot of the L'IMAD Towers, labelled \"Interlock\" in Modon's skyline view. Massing is our interpretation of the render."
    }
   }
  ]

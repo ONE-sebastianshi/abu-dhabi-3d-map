@@ -1,12 +1,24 @@
 # 阿布扎比未来三岛 3D 地图
 
-Interactive 3D map of **Al Reem**, **Al Maryah** and **Saadiyat** islands in Abu Dhabi, showing how they will look as announced real estate projects complete. Drag the year slider (or press ▶) to watch projects appear.
+Photorealistic 3D map of **Al Reem**, **Al Maryah** and **Saadiyat** islands in Abu Dhabi, showing how they will look as announced real estate projects complete. Drag the year slider (or press ▶) to watch the skyline grow; the sun slider changes the light and shadows.
 
-- Basemap and existing 3D buildings: [OpenFreeMap](https://openfreemap.org) (OpenStreetMap data, free, no API key)
-- Rendering: [MapLibre GL JS](https://maplibre.org) 4.7.1 via CDN
-- Project data: [`data/projects.geojson`](data/projects.geojson), one feature per project, each with sources
+- Existing city: **Google Photorealistic 3D Tiles** in [CesiumJS](https://cesium.com/platform/cesiumjs/) 1.147 (needs a key, see below). Without a key the page falls back to an OpenStreetMap basemap.
+- Future buildings: generated in the browser by [`models.js`](models.js) from the data: towers with podiums, balcony slabs, glass, fins and crowns; villas with stepped terraces, pergolas, pools and gardens; trees. Key landmarks have bespoke models (`"model"` field): L'IMAD Towers, the Interlock podium, AlMarkaz D12/D13, One Maryah Place, Guggenheim Abu Dhabi, Zayed National Museum, Dar Al Funoon, AlMarkaz station.
+- Project data: [`data/projects.geojson`](data/projects.geojson), one feature per project, each with sources; [`data/massing.geojson`](data/massing.geojson) for estimated blocks.
+- [`lite.html`](lite.html): the earlier MapLibre version, for low-end devices.
 
-No build step. It's a static site: `index.html`, `style.css`, `app.js`, `data/`.
+No build step. It's a static site.
+
+## Basemap key
+
+Put **one** of these in [`config.js`](config.js), or paste it into the box on the page (kept only in that browser):
+
+| Option | Use | Notes |
+|---|---|---|
+| `googleMapsApiKey` | Public website | Google Cloud project with billing and **Map Tiles API** enabled. Restrict the key to your domain (HTTP referrer). Usage is billed per root-tile request beyond the free allowance. |
+| `cesiumIonToken` | Personal / non-commercial | Free Cesium ion account; includes the same Google tiles with a monthly cap. |
+
+With photorealistic tiles on, projects whose status is `completed` are not drawn, because they already exist in Google's mesh.
 
 ## Run locally
 
@@ -47,7 +59,8 @@ Edit `data/projects.geojson` and add a feature. A single tower is a **Point** pl
 | Field | Values |
 |---|---|
 | `island` | `al-reem`, `al-maryah`, `saadiyat` |
-| `type` | `residential`, `office`, `mixed`, `cultural`, `hotel`, `masterplan` |
+| `type` | `residential`, `office`, `mixed`, `cultural`, `hotel`, `villa`, `transport`, `masterplan` |
+| `model` | optional bespoke model name from `models.js` (e.g. `limad`, `guggenheim`); otherwise the type decides the look |
 | `status` | `completed`, `under_construction`, `announced`, `planned` |
 | `completionYear` | integer; drives the time slider |
 | `heightM` | optional; if missing, `floors × 3.8 m`, else 30 m |
@@ -79,4 +92,4 @@ The first dataset (Dec 2026) comes from developer listings and press releases li
 
 ## Publish
 
-`.github/workflows/ci.yml` deploys to GitHub Pages on each push to `main` once Pages is enabled (Settings → Pages → Source: GitHub Actions). GitHub Pages on a private repo needs a paid plan; alternatively deploy the folder to Cloudflare Pages or Netlify as a static site with no build command.
+The repo is public and served by GitHub Pages straight from a branch (Settings → Pages → Deploy from a branch). `.nojekyll` makes Pages serve files as-is. Alternatively `.github/workflows/ci.yml` can deploy on each push to `main` if Pages source is set to "GitHub Actions".

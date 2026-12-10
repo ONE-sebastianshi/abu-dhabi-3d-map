@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阿布扎比未来三岛 3D 地图（轻量版）</title>
+<meta name="description" content="Interactive 3D map of Al Reem, Al Maryah and Saadiyat islands in Abu Dhabi, showing announced real estate projects by completion year.">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="3D 地图"></div>
+
+<aside id="panel">
+  <header>
+    <h1>阿布扎比未来三岛</h1>
+    <p class="sub">Al Reem · Al Maryah · Saadiyat｜按已公布开发计划推演</p>
+  </header>
+
+  <section class="year">
+    <div class="year-row">
+      <span class="year-val" id="yearVal">2026</span>
+      <button id="play" type="button" aria-label="播放时间轴">▶ 播放</button>
+    </div>
+    <input id="year" type="range" step="1" aria-label="年份">
+    <div class="year-ticks" id="ticks"></div>
+    <p class="count" id="count"></p>
+  </section>
+
+  <section class="filters">
+    <div class="chips" id="islands"></div>
+    <label class="toggle"><input type="checkbox" id="ghost" checked> 显示尚未建成的项目（半透明）</label>
+    <label class="toggle"><input type="checkbox" id="existing" checked> 显示现有建筑（OpenStreetMap）</label>
+  </section>
+
+  <section class="legend" id="legend"></section>
+
+  <section class="list">
+    <input id="q" type="search" placeholder="搜索项目或开发商" aria-label="搜索">
+    <ol id="items"></ol>
+  </section>
+
+  <footer>
+    位置与标“估”的高度为示意估算，以官方资料为准。数据更新于 <span id="updated"></span>。
+    底图 © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+  </footer>
+</aside>
+
+<article id="detail" hidden></article>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="app-lite.js"></script>
+</body>
+</html>

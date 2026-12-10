@@ -59,3 +59,16 @@ footer a { color: inherit; }
   #detail { left: 8px; right: 8px; width: auto; top: 8px; max-height: 46vh; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.key { background: #fff8e6; border-radius: 10px; padding: 10px; font-size: 13px; }
+.key p { margin: 0 0 8px; }
+.key .err { color: #b42318; }
+.key-row { display: flex; gap: 6px; }
+.key-row input { flex: 1; font: inherit; font-size: 16px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; }
+.toggle.time input { flex: 1; accent-color: var(--accent); }
+.toggle.time span { font-variant-numeric: tabular-nums; }
+.chip { padding: 4px 10px; min-height: 32px; font-size: 13px; }
+#loading { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(20,32,43,.85); color: #fff; padding: 10px 16px; border-radius: 10px; }
+#loading[hidden] { display: none; }
+.cesium-viewer-bottom { left: 370px; }
+@media (max-width: 700px) { .cesium-viewer-bottom { left: 0; bottom: 48vh; } }
