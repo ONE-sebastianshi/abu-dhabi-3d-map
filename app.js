@@ -1,6 +1,6 @@
 {
-  const DATA_URL = 'data/projects.geojson';
-  const MASSING_URL = 'data/massing.geojson';
+  const DATA_URL = 'data/projects.geojson?v=3';
+  const MASSING_URL = 'data/massing.geojson?v=3';
   const START_YEAR = 2025;
   const KEY_STORE = 'adm3d-basemap-key';
 
