@@ -1,0 +1,1550 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "updated": "2026-12-10",
+  "note": "Positions are approximate and heights marked heightEstimated are estimates. Edit this file to add or correct projects; see README."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       54.3905,
+       24.504
+      ],
+      [
+       54.3975,
+       24.504
+      ],
+      [
+       54.3985,
+       24.5075
+      ],
+      [
+       54.3915,
+       24.508
+      ],
+      [
+       54.3905,
+       24.504
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "maryah-expansion",
+    "name": "Al Maryah Island Expansion (initial phase)",
+    "island": "al-maryah",
+    "developer": "Aldar & Mubadala JV",
+    "type": "masterplan",
+    "status": "announced",
+    "completionYear": 2032,
+    "completionLabel": "Starts 2027, phased; completion not announced",
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Mubadala – AED 60bn+ Al Maryah Island expansion (Dec 2026)",
+      "url": "https://www.mubadala.com/en/news/mubadala-and-aldar-to-commence-aed-60-billion-mixed-use-expansion-of-al-maryah-island-in-2027"
+     },
+     {
+      "title": "The National – Mubadala and Aldar launch Dh60bn expansion",
+      "url": "https://www.thenationalnews.com/business/property/2026/12/07/mubadala-and-aldar-launch-dh60bn-expansion-of-abu-dhabis-adgm-hub/"
+     }
+    ],
+    "notes": "1.5m m² expansion, 770,000+ m² GFA, 460,000+ m² Grade A offices, 1,100+ homes, 3 hotels. Area outline and 2032 date are illustrative estimates."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.393,
+     24.4993
+    ]
+   },
+   "properties": {
+    "id": "one-maryah-place",
+    "name": "One Maryah Place",
+    "island": "al-maryah",
+    "developer": "Aldar & Mubadala",
+    "type": "office",
+    "status": "under_construction",
+    "completionYear": 2028,
+    "completionLabel": "H1 2028",
+    "floors": 37,
+    "heightM": 170,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Mubadala – AED 60bn+ Al Maryah Island expansion (Dec 2026)",
+      "url": "https://www.mubadala.com/en/news/mubadala-and-aldar-to-commence-aed-60-billion-mixed-use-expansion-of-al-maryah-island-in-2027"
+     },
+     {
+      "title": "KHL – 37-storey tower in Abu Dhabi's financial centre",
+      "url": "https://www.khl.com/news/37-storey-tower-to-be-built-in-abu-dhabi-s-international-financial-centre/8027980.article"
+     }
+    ],
+    "notes": "98,000 m² office development; 37 storeys.",
+    "footprint": {
+     "widthM": 45,
+     "depthM": 40,
+     "rotationDeg": 20
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.401,
+     24.4935
+    ]
+   },
+   "properties": {
+    "id": "radisson-1",
+    "name": "Radisson Residences",
+    "island": "al-reem",
+    "developer": "Royal Development Holding",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2027,
+    "completionLabel": "Q4 2027",
+    "heightM": 110,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     },
+     {
+      "title": "Zawya – Radisson Residences phase 2, Al Reem",
+      "url": "https://www.zawya.com/en/projects/royal-development-holding-launches-phase-2-of-395mln-radisson-residences-on-al-reem-island-1021197"
+     }
+    ],
+    "footprint": {
+     "widthM": 30,
+     "depthM": 30,
+     "rotationDeg": 15
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.402,
+     24.494
+    ]
+   },
+   "properties": {
+    "id": "radisson-2",
+    "name": "Radisson Residences Tower 2",
+    "island": "al-reem",
+    "developer": "Royal Development Holding",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2027,
+    "completionLabel": "Q4 2027",
+    "heightM": 110,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     },
+     {
+      "title": "Zawya – Radisson Residences phase 2, Al Reem",
+      "url": "https://www.zawya.com/en/projects/royal-development-holding-launches-phase-2-of-395mln-radisson-residences-on-al-reem-island-1021197"
+     }
+    ],
+    "footprint": {
+     "widthM": 30,
+     "depthM": 30,
+     "rotationDeg": 15
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.403,
+     24.4945
+    ]
+   },
+   "properties": {
+    "id": "radisson-3",
+    "name": "Radisson Residences Tower 3",
+    "island": "al-reem",
+    "developer": "Royal Development Holding",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2029,
+    "completionLabel": "Q3 2029",
+    "heightM": 110,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     }
+    ],
+    "footprint": {
+     "widthM": 30,
+     "depthM": 30,
+     "rotationDeg": 15
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.3995,
+     24.492
+    ]
+   },
+   "properties": {
+    "id": "rotana-n",
+    "name": "Rotana Residences North Tower",
+    "island": "al-reem",
+    "developer": "Royal Development Holding",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2028,
+    "completionLabel": "Q4 2028",
+    "heightM": 120,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     },
+     {
+      "title": "Zawya – Rotana Residences on Al Reem Island",
+      "url": "https://www.zawya.com/en/projects/construction/work-set-to-begin-on-272mln-rotana-residences-on-al-reem-island-in-q2-2026-fpguhql3"
+     }
+    ],
+    "notes": "Construction start reported for Q2 2026.",
+    "footprint": {
+     "widthM": 32,
+     "depthM": 32,
+     "rotationDeg": 15
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.3998,
+     24.491
+    ]
+   },
+   "properties": {
+    "id": "rotana-s",
+    "name": "Rotana Residences South Tower",
+    "island": "al-reem",
+    "developer": "Royal Development Holding",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2028,
+    "completionLabel": "Q4 2028",
+    "heightM": 110,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     },
+     {
+      "title": "Zawya – Rotana Residences on Al Reem Island",
+      "url": "https://www.zawya.com/en/projects/construction/work-set-to-begin-on-272mln-rotana-residences-on-al-reem-island-in-q2-2026-fpguhql3"
+     }
+    ],
+    "footprint": {
+     "widthM": 32,
+     "depthM": 32,
+     "rotationDeg": 15
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.418,
+     24.506
+    ]
+   },
+   "properties": {
+    "id": "seamont",
+    "name": "Seamont Autograph Collection Residences",
+    "island": "al-reem",
+    "developer": "Saas Properties",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2028,
+    "completionLabel": "Q4 2028",
+    "heightM": 130,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     }
+    ],
+    "footprint": {
+     "widthM": 34,
+     "depthM": 34,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.41,
+     24.488
+    ]
+   },
+   "properties": {
+    "id": "sunstone",
+    "name": "Sunstone Residences",
+    "island": "al-reem",
+    "developer": "IMKAN",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2028,
+    "completionLabel": "Q3 2028",
+    "heightM": 90,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     }
+    ],
+    "footprint": {
+     "widthM": 36,
+     "depthM": 30,
+     "rotationDeg": 30
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.413,
+     24.4985
+    ]
+   },
+   "properties": {
+    "id": "a1la",
+    "name": "A1LA Residence",
+    "island": "al-reem",
+    "developer": "Object 1",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2028,
+    "completionLabel": "Q4 2028",
+    "heightM": 100,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     }
+    ],
+    "footprint": {
+     "widthM": 30,
+     "depthM": 30,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.412,
+     24.513
+    ]
+   },
+   "properties": {
+    "id": "riviera",
+    "name": "Riviera Residences",
+    "island": "al-reem",
+    "developer": "Mered",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2029,
+    "completionLabel": "Q1 2029",
+    "heightM": 90,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     },
+     {
+      "title": "TradeArabia – Mered launches residential development on Al Reem",
+      "url": "https://tradearabia.com/News/489141/Mered-launches-404-unit-residential-development-on-Al-Reem-Island"
+     }
+    ],
+    "notes": "Beachfront development, ~404 units.",
+    "footprint": {
+     "widthM": 40,
+     "depthM": 30,
+     "rotationDeg": 10
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.41,
+     24.505
+    ]
+   },
+   "properties": {
+    "id": "rixos-reem",
+    "name": "Rixos Al Reem Residences",
+    "island": "al-reem",
+    "developer": "East and West Properties",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2029,
+    "completionLabel": "Q1 2029",
+    "heightM": 140,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     }
+    ],
+    "footprint": {
+     "widthM": 34,
+     "depthM": 34,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.412,
+     24.496
+    ]
+   },
+   "properties": {
+    "id": "flow-25",
+    "name": "Flow 25",
+    "island": "al-reem",
+    "developer": "GAF Property",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2029,
+    "completionLabel": "Q1 2029",
+    "floors": 25,
+    "heightM": 95,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     }
+    ],
+    "notes": "Floor count inferred from project name.",
+    "footprint": {
+     "widthM": 30,
+     "depthM": 30,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.415,
+     24.501
+    ]
+   },
+   "properties": {
+    "id": "radiant-wave",
+    "name": "Radiant Wave",
+    "island": "al-reem",
+    "developer": "Radiant Enterprises Real Estate",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2029,
+    "completionLabel": "Q1 2029",
+    "heightM": 90,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     }
+    ],
+    "footprint": {
+     "widthM": 30,
+     "depthM": 30,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.416,
+     24.502
+    ]
+   },
+   "properties": {
+    "id": "radiant-bridges",
+    "name": "Radiant Bridges",
+    "island": "al-reem",
+    "developer": "Radiant Enterprises Real Estate",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2029,
+    "completionLabel": "Q2 2029",
+    "heightM": 90,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     }
+    ],
+    "footprint": {
+     "widthM": 30,
+     "depthM": 30,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.417,
+     24.503
+    ]
+   },
+   "properties": {
+    "id": "radiant-terrace",
+    "name": "Radiant Terrace",
+    "island": "al-reem",
+    "developer": "Radiant Enterprises Real Estate",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2029,
+    "completionLabel": "Q3 2029",
+    "heightM": 80,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     }
+    ],
+    "footprint": {
+     "widthM": 30,
+     "depthM": 30,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.408,
+     24.5
+    ]
+   },
+   "properties": {
+    "id": "joud",
+    "name": "Joud Residence",
+    "island": "al-reem",
+    "developer": "One Development",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2029,
+    "completionLabel": "Q2 2029",
+    "heightM": 90,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     }
+    ],
+    "footprint": {
+     "widthM": 30,
+     "depthM": 30,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.409,
+     24.489
+    ]
+   },
+   "properties": {
+    "id": "artery",
+    "name": "The Artery Residences",
+    "island": "al-reem",
+    "developer": "IMKAN",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2029,
+    "completionLabel": "Q4 2029",
+    "heightM": 100,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     }
+    ],
+    "footprint": {
+     "widthM": 36,
+     "depthM": 30,
+     "rotationDeg": 30
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.418,
+     24.497
+    ]
+   },
+   "properties": {
+    "id": "tara-park",
+    "name": "Tara Park",
+    "island": "al-reem",
+    "developer": "Modon Properties",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2029,
+    "completionLabel": "Q4 2029",
+    "heightM": 80,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     },
+     {
+      "title": "Gulf News – Modon unveils final phase of Tara Park",
+      "url": "https://gulfnews.com/business/property/modon-unveils-final-phase-of-tara-park-on-reem-island-in-abu-dhabi-1.500510926"
+     }
+    ],
+    "footprint": {
+     "widthM": 60,
+     "depthM": 40,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.4195,
+     24.496
+    ]
+   },
+   "properties": {
+    "id": "tara-park-2",
+    "name": "Tara Park 2",
+    "island": "al-reem",
+    "developer": "Modon Properties",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2030,
+    "completionLabel": "Q2 2030",
+    "heightM": 80,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     },
+     {
+      "title": "Gulf News – Modon unveils final phase of Tara Park",
+      "url": "https://gulfnews.com/business/property/modon-unveils-final-phase-of-tara-park-on-reem-island-in-abu-dhabi-1.500510926"
+     }
+    ],
+    "notes": "Final phase of Tara Park.",
+    "footprint": {
+     "widthM": 60,
+     "depthM": 40,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.404,
+     24.486
+    ]
+   },
+   "properties": {
+    "id": "muheira",
+    "name": "Muheira",
+    "island": "al-reem",
+    "developer": "Modon Properties",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2029,
+    "completionLabel": "Not stated (estimate)",
+    "heightM": 100,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "WAM – Modon unveils Muheira on Reem Island",
+      "url": "https://www.wam.ae/en/article/bjswrqc-modon-unveils-muheira-first-modon-freehold"
+     }
+    ],
+    "notes": "Modon's first freehold towers on Reem. Completion year is an estimate.",
+    "footprint": {
+     "widthM": 40,
+     "depthM": 30,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.425,
+     24.499
+    ]
+   },
+   "properties": {
+    "id": "marlin-icon",
+    "name": "Marlin Icon",
+    "island": "al-reem",
+    "developer": "Cosmo Developments",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2030,
+    "completionLabel": "Q4 2030",
+    "heightM": 120,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     }
+    ],
+    "footprint": {
+     "widthM": 32,
+     "depthM": 32,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.406,
+     24.508
+    ]
+   },
+   "properties": {
+    "id": "bab-al-qasr-28",
+    "name": "Bab Al Qasr Royal Residence 28",
+    "island": "al-reem",
+    "developer": "Burtville",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2029,
+    "completionLabel": "Q4 2029",
+    "floors": 28,
+    "heightM": 105,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     }
+    ],
+    "notes": "Floor count inferred from project name.",
+    "footprint": {
+     "widthM": 32,
+     "depthM": 32,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.4075,
+     24.5095
+    ]
+   },
+   "properties": {
+    "id": "bab-al-qasr-77",
+    "name": "Bab Al Qasr Beach Resort 77",
+    "island": "al-reem",
+    "developer": "Burtville",
+    "type": "mixed",
+    "status": "announced",
+    "completionYear": 2031,
+    "completionLabel": "Q4 2031",
+    "floors": 77,
+    "heightM": 300,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Al Reem Island new projects",
+      "url": "https://www.propertyfinder.ae/en/new-projects/lp/abu-dhabi/al-reem-island"
+     }
+    ],
+    "notes": "Floor count inferred from project name; would be one of Reem's tallest. Verify.",
+    "footprint": {
+     "widthM": 40,
+     "depthM": 40,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.404,
+     24.5355
+    ]
+   },
+   "properties": {
+    "id": "zayed-national-museum",
+    "name": "Zayed National Museum",
+    "island": "saadiyat",
+    "developer": "DCT Abu Dhabi (Foster + Partners)",
+    "type": "cultural",
+    "status": "completed",
+    "completionYear": 2025,
+    "completionLabel": "Completed 2025",
+    "heightM": 124,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Dezeen – Saadiyat Island cultural buildings (Feb 2026)",
+      "url": "https://www.dezeen.com/2026/02/15/saadiyat-island-cultural-buildings/"
+     }
+    ],
+    "notes": "Height is an estimate of the thermal-chimney towers.",
+    "footprint": {
+     "widthM": 120,
+     "depthM": 90,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.401,
+     24.5372
+    ]
+   },
+   "properties": {
+    "id": "natural-history-museum",
+    "name": "Natural History Museum Abu Dhabi",
+    "island": "saadiyat",
+    "developer": "DCT Abu Dhabi (Mecanoo)",
+    "type": "cultural",
+    "status": "completed",
+    "completionYear": 2025,
+    "completionLabel": "Completed 2025",
+    "heightM": 40,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Dezeen – Saadiyat Island cultural buildings (Feb 2026)",
+      "url": "https://www.dezeen.com/2026/02/15/saadiyat-island-cultural-buildings/"
+     }
+    ],
+    "footprint": {
+     "widthM": 110,
+     "depthM": 80,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.4035,
+     24.5388
+    ]
+   },
+   "properties": {
+    "id": "teamlab-phenomena",
+    "name": "teamLab Phenomena Abu Dhabi",
+    "island": "saadiyat",
+    "developer": "DCT Abu Dhabi / teamLab",
+    "type": "cultural",
+    "status": "completed",
+    "completionYear": 2025,
+    "completionLabel": "Completed 2025",
+    "heightM": 25,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Dezeen – Saadiyat Island cultural buildings (Feb 2026)",
+      "url": "https://www.dezeen.com/2026/02/15/saadiyat-island-cultural-buildings/"
+     }
+    ],
+    "footprint": {
+     "widthM": 80,
+     "depthM": 60,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.399,
+     24.5425
+    ]
+   },
+   "properties": {
+    "id": "guggenheim",
+    "name": "Guggenheim Abu Dhabi",
+    "island": "saadiyat",
+    "developer": "DCT Abu Dhabi (Frank Gehry)",
+    "type": "cultural",
+    "status": "under_construction",
+    "completionYear": 2026,
+    "completionLabel": "Expected 2026",
+    "heightM": 60,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Dezeen – Saadiyat Island cultural buildings (Feb 2026)",
+      "url": "https://www.dezeen.com/2026/02/15/saadiyat-island-cultural-buildings/"
+     }
+    ],
+    "notes": "Opening date per Dezeen (Feb 2026); confirm status.",
+    "footprint": {
+     "widthM": 140,
+     "depthM": 110,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.408,
+     24.532
+    ]
+   },
+   "properties": {
+    "id": "saadiyat-grove",
+    "name": "Saadiyat Grove",
+    "island": "saadiyat",
+    "developer": "Aldar",
+    "type": "mixed",
+    "status": "under_construction",
+    "completionYear": 2026,
+    "completionLabel": "Q4 2026 (retail opening)",
+    "heightM": 45,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "WAM – Aldar announces Saadiyat Grove opening",
+      "url": "https://www.wam.ae/en/article/c2b4tqu-aldar-announces-saadiyat-grove-opening-2026"
+     },
+     {
+      "title": "Property Finder – Saadiyat Cultural District projects",
+      "url": "https://propertyfinder.ae/en/new-projects/lp/abu-dhabi/saadiyat-island-saadiyat-cultural-district"
+     }
+    ],
+    "footprint": {
+     "widthM": 140,
+     "depthM": 90,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.43,
+     24.545
+    ]
+   },
+   "properties": {
+    "id": "the-source",
+    "name": "The Source",
+    "island": "saadiyat",
+    "developer": "Aldar",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2026,
+    "completionLabel": "Q4 2026",
+    "heightM": 40,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Driven Properties – Saadiyat off-plan projects",
+      "url": "https://www.drivenproperties.com/abu-dhabi-properties-areas/saadiyat-island/off-plan-projects-for-sale"
+     },
+     {
+      "title": "Property Finder – Saadiyat Cultural District projects",
+      "url": "https://propertyfinder.ae/en/new-projects/lp/abu-dhabi/saadiyat-island-saadiyat-cultural-district"
+     }
+    ],
+    "footprint": {
+     "widthM": 90,
+     "depthM": 60,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.4125,
+     24.5335
+    ]
+   },
+   "properties": {
+    "id": "manarat-2",
+    "name": "Manarat Living 2",
+    "island": "saadiyat",
+    "developer": "Aldar",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2027,
+    "completionLabel": "Q1 2027",
+    "heightM": 35,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Driven Properties – Saadiyat off-plan projects",
+      "url": "https://www.drivenproperties.com/abu-dhabi-properties-areas/saadiyat-island/off-plan-projects-for-sale"
+     },
+     {
+      "title": "Property Finder – Saadiyat Cultural District projects",
+      "url": "https://propertyfinder.ae/en/new-projects/lp/abu-dhabi/saadiyat-island-saadiyat-cultural-district"
+     }
+    ],
+    "footprint": {
+     "widthM": 70,
+     "depthM": 50,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.415,
+     24.544
+    ]
+   },
+   "properties": {
+    "id": "nobu",
+    "name": "Nobu Residences",
+    "island": "saadiyat",
+    "developer": "Aldar",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2027,
+    "completionLabel": "Q2 2027",
+    "heightM": 30,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Driven Properties – Saadiyat off-plan projects",
+      "url": "https://www.drivenproperties.com/abu-dhabi-properties-areas/saadiyat-island/off-plan-projects-for-sale"
+     }
+    ],
+    "footprint": {
+     "widthM": 90,
+     "depthM": 50,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.41,
+     24.53
+    ]
+   },
+   "properties": {
+    "id": "faya",
+    "name": "Faya Al Saadiyat",
+    "island": "saadiyat",
+    "developer": "Aldar",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2027,
+    "completionLabel": "Q4 2027",
+    "heightM": 25,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Driven Properties – Saadiyat off-plan projects",
+      "url": "https://www.drivenproperties.com/abu-dhabi-properties-areas/saadiyat-island/off-plan-projects-for-sale"
+     }
+    ],
+    "footprint": {
+     "widthM": 90,
+     "depthM": 60,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.406,
+     24.5305
+    ]
+   },
+   "properties": {
+    "id": "vida",
+    "name": "Vida Residences Saadiyat",
+    "island": "saadiyat",
+    "developer": "Aldar",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2027,
+    "completionLabel": "Q4 2027",
+    "heightM": 40,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Driven Properties – Saadiyat off-plan projects",
+      "url": "https://www.drivenproperties.com/abu-dhabi-properties-areas/saadiyat-island/off-plan-projects-for-sale"
+     }
+    ],
+    "footprint": {
+     "widthM": 60,
+     "depthM": 40,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.432,
+     24.546
+    ]
+   },
+   "properties": {
+    "id": "source-terraces",
+    "name": "The Source Terraces",
+    "island": "saadiyat",
+    "developer": "Aldar",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2027,
+    "completionLabel": "Q3 2027",
+    "heightM": 35,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Saadiyat Cultural District projects",
+      "url": "https://propertyfinder.ae/en/new-projects/lp/abu-dhabi/saadiyat-island-saadiyat-cultural-district"
+     }
+    ],
+    "footprint": {
+     "widthM": 70,
+     "depthM": 50,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.414,
+     24.5345
+    ]
+   },
+   "properties": {
+    "id": "manarat-3",
+    "name": "Manarat Living Phase 3",
+    "island": "saadiyat",
+    "developer": "Aldar",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2028,
+    "completionLabel": "Q2 2028",
+    "heightM": 35,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Saadiyat Cultural District projects",
+      "url": "https://propertyfinder.ae/en/new-projects/lp/abu-dhabi/saadiyat-island-saadiyat-cultural-district"
+     }
+    ],
+    "footprint": {
+     "widthM": 70,
+     "depthM": 50,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.409,
+     24.5328
+    ]
+   },
+   "properties": {
+    "id": "arthouse",
+    "name": "The Arthouse",
+    "island": "saadiyat",
+    "developer": "Aldar",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2028,
+    "completionLabel": "Q2 2028",
+    "heightM": 40,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Saadiyat Cultural District projects",
+      "url": "https://propertyfinder.ae/en/new-projects/lp/abu-dhabi/saadiyat-island-saadiyat-cultural-district"
+     },
+     {
+      "title": "Driven Properties – Saadiyat off-plan projects",
+      "url": "https://www.drivenproperties.com/abu-dhabi-properties-areas/saadiyat-island/off-plan-projects-for-sale"
+     }
+    ],
+    "footprint": {
+     "widthM": 60,
+     "depthM": 50,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.394,
+     24.5372
+    ]
+   },
+   "properties": {
+    "id": "mamsha-gardens",
+    "name": "Mamsha Gardens (Mandarin Oriental Residences)",
+    "island": "saadiyat",
+    "developer": "Aldar",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2028,
+    "completionLabel": "Q2–Q4 2028",
+    "heightM": 30,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Saadiyat Cultural District projects",
+      "url": "https://propertyfinder.ae/en/new-projects/lp/abu-dhabi/saadiyat-island-saadiyat-cultural-district"
+     },
+     {
+      "title": "Driven Properties – Saadiyat off-plan projects",
+      "url": "https://www.drivenproperties.com/abu-dhabi-properties-areas/saadiyat-island/off-plan-projects-for-sale"
+     },
+     {
+      "title": "Engel & Völkers – Upcoming projects in Abu Dhabi",
+      "url": "https://www.engelvoelkers.com/ae/en/resources/upcoming-projects-in-abu-dhabi"
+     }
+    ],
+    "footprint": {
+     "widthM": 120,
+     "depthM": 50,
+     "rotationDeg": 25
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.3925,
+     24.536
+    ]
+   },
+   "properties": {
+    "id": "mamsha-palm",
+    "name": "Mamsha Palm",
+    "island": "saadiyat",
+    "developer": "Aldar",
+    "type": "residential",
+    "status": "under_construction",
+    "completionYear": 2028,
+    "completionLabel": "Q4 2028",
+    "heightM": 30,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Saadiyat Cultural District projects",
+      "url": "https://propertyfinder.ae/en/new-projects/lp/abu-dhabi/saadiyat-island-saadiyat-cultural-district"
+     },
+     {
+      "title": "Driven Properties – Saadiyat off-plan projects",
+      "url": "https://www.drivenproperties.com/abu-dhabi-properties-areas/saadiyat-island/off-plan-projects-for-sale"
+     }
+    ],
+    "notes": "Sources list Q2 2027 and Q4 2028; later date used.",
+    "footprint": {
+     "widthM": 100,
+     "depthM": 45,
+     "rotationDeg": 25
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.415,
+     24.534
+    ]
+   },
+   "properties": {
+    "id": "the-row",
+    "name": "The Row Saadiyat",
+    "island": "saadiyat",
+    "developer": "Aldar",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2030,
+    "completionLabel": "Q1 2030",
+    "heightM": 30,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Driven Properties – Saadiyat off-plan projects",
+      "url": "https://www.drivenproperties.com/abu-dhabi-properties-areas/saadiyat-island/off-plan-projects-for-sale"
+     }
+    ],
+    "footprint": {
+     "widthM": 90,
+     "depthM": 40,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.405,
+     24.5315
+    ]
+   },
+   "properties": {
+    "id": "sei",
+    "name": "Sei Saadiyat",
+    "island": "saadiyat",
+    "developer": "Aldar",
+    "type": "residential",
+    "status": "announced",
+    "completionYear": 2030,
+    "completionLabel": "Q4 2030",
+    "heightM": 35,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Property Finder – Saadiyat Cultural District projects",
+      "url": "https://propertyfinder.ae/en/new-projects/lp/abu-dhabi/saadiyat-island-saadiyat-cultural-district"
+     }
+    ],
+    "footprint": {
+     "widthM": 70,
+     "depthM": 50,
+     "rotationDeg": 0
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       54.406,
+       24.518
+      ],
+      [
+       54.43,
+       24.515
+      ],
+      [
+       54.442,
+       24.526
+      ],
+      [
+       54.425,
+       24.53
+      ],
+      [
+       54.408,
+       24.527
+      ],
+      [
+       54.406,
+       24.518
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "marsa-al-saadiyat",
+    "name": "Marsa Al Saadiyat (masterplan)",
+    "island": "saadiyat",
+    "developer": "Aldar (master developer)",
+    "type": "masterplan",
+    "status": "announced",
+    "completionYear": 2035,
+    "completionLabel": "Infrastructure from Q3 2026; completion not announced",
+    "heightEstimated": true,
+    "positionApprox": true,
+    "sources": [
+     {
+      "title": "Abu Dhabi Media Office – Marsa Al Saadiyat launch (Jul 2026)",
+      "url": "https://www.mediaoffice.abudhabi/en/crown-prince-news/khaled-bin-mohamed-bin-zayed-witnesses-launch-of-marsa-al-saadiyat-development-project-spanning-64m-sqm-with-investment-value-of-aed100bn/"
+     }
+    ],
+    "notes": "6.4m m², AED 100bn GDV, 58,000+ residents, 350-berth marina, Etihad Rail station. Final phase of the Saadiyat masterplan. Outline and 2035 date are illustrative estimates."
+   }
+  }
+ ]
+}
