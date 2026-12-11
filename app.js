@@ -1,7 +1,7 @@
 {
-  const DATA_URL = 'data/projects.geojson?v=5';
-  const MASSING_URL = 'data/massing.geojson?v=5';
-  const SITE_URLS = ['data/sites/almarkaz.json?v=5'];
+  const DATA_URL = 'data/projects.geojson?v=6';
+  const MASSING_URL = 'data/massing.geojson?v=6';
+  const SITE_URLS = ['data/sites/almarkaz.json?v=6'];
   const START_YEAR = 2025;
   const KEY_STORE = 'adm3d-basemap-key';
 

@@ -12,7 +12,7 @@
     glassBlue: hex('#4f6d86'), glassSea: hex('#5c8196'), glassBronze: hex('#6d5a46'), glassGrey: hex('#56616b'),
     wood: hex('#8b6a48'), pool: hex('#39b4c6'), lawn: hex('#7c9a4f'), garden: hex('#6a8a45'),
     paving: hex('#dcd5c6'), leaf1: hex('#4e6e33'), leaf2: hex('#5f7f3c'), leaf3: hex('#6f8a3e'), trunk: hex('#6b5238'), palm: hex('#58783a'),
-    sea: hex('#2f7f8f'), asphalt: hex('#8f8c86'), pad: hex('#d9cfbd'), mud: hex('#6d6a52'), mg1: hex('#2f4a2a'), mg2: hex('#3a5631'),
+    sea: hex('#2f7f8f'), ground: hex('#cdbfa4'), asphalt: hex('#8f8c86'), pad: hex('#d9cfbd'), mud: hex('#6d6a52'), mg1: hex('#2f4a2a'), mg2: hex('#3a5631'),
     canopy: hex('#cfe3ea'), beach: hex('#eadcbf'), umbrella: hex('#f4efe4'), hull: hex('#f7f7f5'), hull2: hex('#2f3a44'),
   };
 

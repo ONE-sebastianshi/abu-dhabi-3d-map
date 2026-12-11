@@ -78,25 +78,72 @@ def cell_box(cx, cy):
 SITE = (60, 1600, 95, 925)  # west of ~1600 px is existing Reem in the satellite overlay
 def in_site(ix, iy): return SITE[0] <= ix <= SITE[1] and SITE[2] <= iy <= SITE[3]
 
-# ground / water / mangrove plates as row runs
-for cy in range(H):
-    for kind in ('water', 'land', 'mang'):
+# ground and mangrove plates: the 20 m mask is blurred and resampled at 10 m so shorelines step less
+FINE = 2
+def field(m):
+    out = [[0.0] * W for _ in range(H)]
+    for y in range(H):
+        for x in range(W):
+            t = n = 0.0
+            for j in (-1, 0, 1):
+                for i in (-1, 0, 1):
+                    yy, xx = y + j, x + i
+                    if 0 <= yy < H and 0 <= xx < W:
+                        wgt = 4 if (i == 0 and j == 0) else 2 if (i == 0 or j == 0) else 1
+                        t += wgt * m[yy][xx]; n += wgt
+            out[y][x] = t / n
+    return out
+FL = field([[LAND[y][x] for x in range(W)] for y in range(H)])
+FM = field([[LAND[y][x] and MANG[y][x] for x in range(W)] for y in range(H)])
+def samp(F, fx, fy):  # fx, fy in cell units (cell centres at k + 0.5)
+    x, y = fx - 0.5, fy - 0.5
+    x0, y0 = max(0, min(W - 2, int(math.floor(x)))), max(0, min(H - 2, int(math.floor(y))))
+    tx, ty = min(1, max(0, x - x0)), min(1, max(0, y - y0))
+    return (F[y0][x0] * (1 - tx) * (1 - ty) + F[y0][x0 + 1] * tx * (1 - ty) + F[y0 + 1][x0] * (1 - tx) * ty + F[y0 + 1][x0 + 1] * tx * ty)
+FW, FH, FC = W * FINE, H * FINE, CELL / FINE
+def fine_land(fx, fy): return samp(FL, (fx + 0.5) / FINE, (fy + 0.5) / FINE) >= 0.5
+def fine_mang(fx, fy): return samp(FM, (fx + 0.5) / FINE, (fy + 0.5) / FINE) >= 0.5
+for fy in range(FH):
+    for kind in ('land', 'mang'):
         run = None
-        for cx in range(W + 1):
+        for fx in range(FW + 1):
             ok = False
-            if cx < W:
-                ix, iy = cx * CELL + 4, cy * CELL + 4
+            if fx < FW:
+                ix, iy = fx * FC + FC / 2, fy * FC + FC / 2
                 if in_site(ix, iy):
-                    l, mg = LAND[cy][cx], MANG[cy][cx]
-                    ok = (kind == 'water' and not l) or (kind == 'land' and l and not mg) or (kind == 'mang' and mg)
-            if ok and run is None: run = cx
+                    l, mg = fine_land(fx, fy), fine_mang(fx, fy)
+                    ok = (kind == 'land' and l and not mg) or (kind == 'mang' and mg)
+            if ok and run is None: run = fx
             if not ok and run is not None:
-                x0, y0 = img2m(run * CELL, cy * CELL); x1, y1 = img2m(cx * CELL, cy * CELL + CELL)
+                x0, y0 = img2m(run * FC, fy * FC); x1, y1 = img2m(fx * FC, fy * FC + FC)
                 cxm, cym = (x0 + x1) / 2, (y0 + y1) / 2
-                if kind == 'water': pass
-                elif kind == 'land': add('box', cxm, cym, -0.4, abs(x1 - x0), abs(y1 - y0) + 0.4, 0.5, 'asphalt')
-                else: add('box', cxm, cym, -0.4, abs(x1 - x0), abs(y1 - y0) + 0.4, 0.5, 'mud', 0, 'mangrove')
+                if kind == 'land': add('box', cxm, cym, -0.4, abs(x1 - x0), abs(y1 - y0) + 0.3, 0.5, 'ground')
+                else: add('box', cxm, cym, -0.4, abs(x1 - x0), abs(y1 - y0) + 0.3, 0.5, 'mud', 0, 'mangrove')
                 run = None
+# street network on the block grid (asphalt strips over land)
+BLK = 32
+def strips(vertical):
+    for g in range((SITE[0] if vertical else SITE[2]) // BLK * BLK, (SITE[1] if vertical else SITE[3]) + 1, BLK):
+        major = (g // BLK) % 4 == 0
+        run = None
+        rng_ = range(int(SITE[2] / FC), int(SITE[3] / FC) + 2) if vertical else range(int(SITE[0] / FC), int(SITE[1] / FC) + 2)
+        for k in rng_:
+            ix, iy = (g, k * FC + FC / 2) if vertical else (k * FC + FC / 2, g)
+            ok = in_site(ix, iy) and fine_land(int(ix // FC), int(iy // FC)) and not fine_mang(int(ix // FC), int(iy // FC)) \
+                and not in_box(SPINE, ix, iy) and zone_of(ix, iy) is not None
+            if ok and run is None: run = k
+            if (not ok or k == rng_[-1]) and run is not None:
+                if k - run >= 3:
+                    a = img2m(g, run * FC) if vertical else img2m(run * FC, g)
+                    b = img2m(g, k * FC) if vertical else img2m(k * FC, g)
+                    wd = 22 if major else 14
+                    add('box', (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.1, wd if vertical else abs(b[0] - a[0]), abs(b[1] - a[1]) if vertical else wd, 0.12, 'asphalt')
+                    if major:  # median with palms
+                        L = abs(b[1] - a[1]) if vertical else abs(b[0] - a[0])
+                        add('box', (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.22, 3 if vertical else L, L if vertical else 3, 0.3, 'lawn')
+                run = None
+strips(True); strips(False)
+
 # one sea plate under the whole site (smooth shoreline under the land plates)
 x0, y0 = img2m(SITE[0] - 40, SITE[2] - 40); x1, y1 = img2m(SITE[1] + 40, SITE[3] + 40)
 add('box', (x0 + x1) / 2, (y0 + y1) / 2, -1.6, abs(x1 - x0), abs(y1 - y0), 0.3, 'sea', 0.95)
@@ -193,7 +240,6 @@ for cy in range(H):
                 tree(x, y, 'palm')
 
 # ---------- buildings on a block grid ----------
-BLK = 32  # image px (~81 m)
 feats = []
 cnt = {}
 def feat(ix, iy, typ, floors, h, yr, w, d, model=None, name=None):
