@@ -1,7 +1,7 @@
 {
-  const DATA_URL = 'data/projects.geojson?v=4';
-  const MASSING_URL = 'data/massing.geojson?v=4';
-  const SITE_URLS = ['data/sites/almarkaz.json?v=4'];
+  const DATA_URL = 'data/projects.geojson?v=5';
+  const MASSING_URL = 'data/massing.geojson?v=5';
+  const SITE_URLS = ['data/sites/almarkaz.json?v=5'];
   const START_YEAR = 2025;
   const KEY_STORE = 'adm3d-basemap-key';
 
@@ -46,7 +46,7 @@
   scene.highDynamicRange = true;
   scene.light = new Cesium.SunLight({ intensity: 1.7 });
   scene.globe.enableLighting = true;
-  scene.globe.depthTestAgainstTerrain = true;
+  scene.globe.depthTestAgainstTerrain = false; // flat globe without terrain: site plates sit slightly below the ellipsoid
   scene.fog.enabled = true;
   scene.fog.density = 1.2e-4;
   scene.postProcessStages.fxaa.enabled = true;
