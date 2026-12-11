@@ -1,6 +1,7 @@
 {
-  const DATA_URL = 'data/projects.geojson?v=3';
-  const MASSING_URL = 'data/massing.geojson?v=3';
+  const DATA_URL = 'data/projects.geojson?v=4';
+  const MASSING_URL = 'data/massing.geojson?v=4';
+  const SITE_URLS = ['data/sites/almarkaz.json?v=4'];
   const START_YEAR = 2025;
   const KEY_STORE = 'adm3d-basemap-key';
 
@@ -156,7 +157,8 @@ void main() {
     return feats.map((f) => heights[cell(f.properties.center)]);
   }
 
-  Promise.all([getJSON(DATA_URL), getJSON(MASSING_URL).catch(() => ({ features: [] })), loadPhotoreal()]).then(async ([fc, mfc, tiles]) => {
+  Promise.all([getJSON(DATA_URL), getJSON(MASSING_URL).catch(() => ({ features: [] })), loadPhotoreal(),
+    Promise.all(SITE_URLS.map((u) => getJSON(u).catch(() => null)))]).then(async ([fc, mfc, tiles, siteFiles]) => {
     const feats = prepare(fc).concat(prepare(mfc));
     const byId = Object.fromEntries(feats.map((f) => [f.properties.id, f]));
     // With photorealistic tiles, buildings that already stand are in the city mesh; don't draw them twice.
@@ -209,6 +211,29 @@ void main() {
       g.ghostPrim = scene.primitives.add(new Cesium.Primitive({ geometryInstances: g.ghost, appearance: ghostAppearance, shadows: Cesium.ShadowMode.DISABLED, show: false }));
     }
 
+
+    // ---------- Site works (ground, water, canals, parks, marina) for detailed masterplans ----------
+    // Each site file holds parts in metres around one origin, so the whole site shares one ENU frame.
+    const PAL = window.BuildingModels.palette;
+    const sites = siteFiles.filter(Boolean).map((sf) => {
+      const plan = byId[sf.parent]?.properties;
+      const h0 = plan?.groundH ?? 0;
+      const frame = Cesium.Transforms.eastNorthUpToFixedFrame(C3.fromDegrees(sf.origin[0], sf.origin[1], h0));
+      const inst = [];
+      for (const [shape, x, y, z, sx, sy, sz, col, gloss, tag] of sf.items) {
+        if (tag === 'mangrove' && tiles) continue; // existing mangroves are already in the photo mesh
+        const q = typeof tag === 'number' && tag ? Cesium.Quaternion.fromAxisAngle(C3.UNIT_Z, Cesium.Math.toRadians(tag)) : Cesium.Quaternion.IDENTITY;
+        const c = PAL[col] || PAL.paving;
+        inst.push(new Cesium.GeometryInstance({
+          geometry: UNIT[shape], id: sf.parent,
+          modelMatrix: M4.multiply(frame, M4.fromTranslationRotationScale(new Cesium.TranslationRotationScale(new C3(x, y, z), q, new C3(sx, sy, sz))), new M4()),
+          attributes: { color: new Cesium.ColorGeometryInstanceAttribute(c[0], c[1], c[2], 1 - (gloss || 0) * 0.6) },
+        }));
+      }
+      const prim = scene.primitives.add(new Cesium.Primitive({ geometryInstances: inst, appearance: solidAppearance, shadows: Cesium.ShadowMode.ENABLED, show: false }));
+      return { prim, island: sf.island, fromYear: sf.fromYear || 0, parent: sf.parent };
+    });
+
     // Masterplan outlines draped on the ground / 3D tiles
     const planEntities = plans.map((f) => viewer.entities.add({
       id: f.properties.id,
@@ -247,7 +272,8 @@ void main() {
         g.solidPrim.show = on && g.yr <= state.year;
         g.ghostPrim.show = on && state.ghost && g.yr > state.year;
       }
-      for (const e of planEntities) e.show = state.plans && state.islands.has(byId[e.id].properties.island);
+      for (const st of sites) st.prim.show = state.islands.has(st.island) && state.year >= st.fromYear;
+      for (const e of planEntities) e.show = state.plans && !sites.some((st) => st.parent === e.id && st.prim.show) && state.islands.has(byId[e.id].properties.island);
       for (const [id, l] of Object.entries(labelOf)) { const p = byId[id].properties; l.show = state.islands.has(p.island) && p.completionYear <= state.year; }
       const shown = buildings.filter((f) => state.islands.has(f.properties.island));
       const built = shown.filter((f) => f.properties.completionYear <= state.year);
@@ -336,7 +362,7 @@ void main() {
     $('items').addEventListener('keydown', (e) => { if (e.key === 'Enter') pick(e); });
 
     refresh();
-    fly([54.414, 24.508], 3600, planH[0] || 0);
+    fly([54.426, 24.499], 4200, planH[0] || 0);
     $('loading').hidden = true;
     window.__ready = true;
   }).catch((err) => {

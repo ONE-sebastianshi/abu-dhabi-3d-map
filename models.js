@@ -12,6 +12,8 @@
     glassBlue: hex('#4f6d86'), glassSea: hex('#5c8196'), glassBronze: hex('#6d5a46'), glassGrey: hex('#56616b'),
     wood: hex('#8b6a48'), pool: hex('#39b4c6'), lawn: hex('#7c9a4f'), garden: hex('#6a8a45'),
     paving: hex('#dcd5c6'), leaf1: hex('#4e6e33'), leaf2: hex('#5f7f3c'), leaf3: hex('#6f8a3e'), trunk: hex('#6b5238'), palm: hex('#58783a'),
+    sea: hex('#2f7f8f'), asphalt: hex('#8f8c86'), pad: hex('#d9cfbd'), mud: hex('#6d6a52'), mg1: hex('#2f4a2a'), mg2: hex('#3a5631'),
+    canopy: hex('#cfe3ea'), beach: hex('#eadcbf'), umbrella: hex('#f4efe4'), hull: hex('#f7f7f5'), hull2: hex('#2f3a44'),
   };
 
   function rng(seedStr) {
@@ -236,7 +238,7 @@
     for (const [x, y, z, bw, bd, bh] of blocks) {
       box(out, x, y, 0.25 + z, bw - 2, bd - 2, bh, C.glassGrey, 0.8);
       // lattice: white frame with vertical and horizontal bars
-      for (let xx = -bw / 2; xx <= bw / 2 + 0.01; xx += 3) {
+      for (let xx = -bw / 2; xx <= bw / 2 + 0.01; xx += 4) {
         box(out, x + xx, y - bd / 2, 0.25 + z, 0.6, 0.8, bh, C.white);
         box(out, x + xx, y + bd / 2, 0.25 + z, 0.6, 0.8, bh, C.white);
       }
@@ -338,6 +340,60 @@
   }
 
   // AlMarkaz station: long glass hall under a wave of white roof ribs.
+
+  // Courtyard housing block (the dominant mid-rise type in Modon's AlMarkaz render):
+  // four white wings around a planted courtyard, with a glazed ground floor and roof gardens.
+  function courtyard(out, p, r) {
+    const w = p.footprint?.widthM || 58, d = p.footprint?.depthM || 40, H = p.renderH, fh = 3.5;
+    const wall = [C.white, C.warm, C.white, C.sand][Math.floor(r() * 4)], t = 12;
+    plot(out, w, d, r, 9, 8);
+    const wings = [[0, -(d / 2 - t / 2), w, t], [0, d / 2 - t / 2, w, t], [-(w / 2 - t / 2), 0, t, d - 2 * t], [w / 2 - t / 2, 0, t, d - 2 * t]];
+    const n = Math.max(2, Math.round(H / fh));
+    wings.forEach(([x, y, ww, dd], wi) => {
+      const nn = wi === 1 && n > 4 ? n - 2 : n; // one lower wing opens the courtyard to the sun
+      box(out, x, y, 0.25, ww - 1, dd - 1, fh, C.glassGrey, 0.7);
+      box(out, x, y, 0.25 + fh, ww, dd, (nn - 1) * fh, wall);
+      for (let i = 1; i < nn; i++) {
+        box(out, x, y, 0.25 + i * fh + 0.9, ww + 0.2, dd + 0.2, 1.6, C.glassSea, 0.75);
+        box(out, x, y, 0.25 + i * fh, ww + 1.2, dd + 1.2, 0.3, C.slab);
+      }
+      box(out, x, y, 0.25 + nn * fh, ww - 2, dd - 2, 0.4, C.lawn);
+      if (r() < 0.6) { const b = out.length; tree(out, x, y, r, 'tree'); for (let k = b; k < out.length; k++) out[k].z += 0.65 + nn * fh; }
+    });
+    box(out, 0, 0, 0.25, w - 2 * t, d - 2 * t, 0.3, C.lawn);
+    box(out, (r() - 0.5) * 6, 0, 0.55, Math.min(10, w - 2 * t - 6), 4, 0.15, C.pool, 0.9);
+    for (let i = 0; i < 4; i++) tree(out, (r() - 0.5) * (w - 2 * t - 6), (r() - 0.5) * (d - 2 * t - 6), r, r() < 0.4 ? 'palm' : 'tree');
+  }
+
+  // Equinox Hotel & Residences: slender white tower read as stacked horizontal bands.
+  function equinox(out, p, r) {
+    const w = p.footprint?.widthM || 40, d = p.footprint?.depthM || 40, H = p.renderH || 150, fh = 3.6;
+    plot(out, w + 20, d + 20, r, 10, 12);
+    box(out, 0, 0, 0.25, w + 18, d + 18, 10, C.white);
+    box(out, 0, -(d + 18) / 2 - 0.1, 0.25, w + 14, 0.3, 7, C.glassBronze, 0.85);
+    box(out, 0, 0, 10.25, w + 16, d + 16, 0.4, C.paving);
+    box(out, -w * 0.25, 0, 10.65, w * 0.8, d * 0.35, 0.2, C.pool, 0.9);
+    const n = Math.floor((H - 18) / fh);
+    let z = 10.65;
+    box(out, 0, 0, z, w - 4, d - 4, n * fh, C.glassBronze, 0.8);
+    for (let i = 1; i <= n; i++) {
+      const k = 1 + 0.06 * Math.sin(i / 4);
+      box(out, 0, 0, z + i * fh - 0.9, (w + 1.5) * k, (d + 1.5) * k, 0.9, C.white);
+    }
+    z += n * fh;
+    box(out, 0, 0, z, w * 0.8, d * 0.8, 6, C.white);
+    box(out, 0, 0, z + 6, w * 0.6, d * 0.6, 0.3, C.pool, 0.9);
+  }
+
+  // School campus: low courtyard building, sports pitch and running track.
+  function school(out, p, r) {
+    const w = p.footprint?.widthM || 70, d = p.footprint?.depthM || 50;
+    box(out, 0, 0, 0, w + 30, d + 50, 0.25, C.paving);
+    courtyard(out, { footprint: { widthM: w, depthM: d * 0.7 }, renderH: 12 }, r);
+    box(out, 0, d * 0.62, 0.25, w * 0.9, d * 0.5, 0.15, [0.82, 0.42, 0.33]);
+    box(out, 0, d * 0.62, 0.4, w * 0.75, d * 0.36, 0.1, C.lawn);
+  }
+
   function markazStation(out, p, r) {
     const w = p.footprint?.widthM || 140, d = p.footprint?.depthM || 60;
     plot(out, w, d, r, 12, 18);
@@ -350,7 +406,7 @@
     box(out, 0, 0, 0.25, w * 0.86, d * 0.62, 0.5, C.paving);
   }
 
-  const BESPOKE = { limad, interlock, 'markaz-residence': markazResidence, 'one-maryah': oneMaryah, guggenheim, 'zayed-museum': zayedMuseum, 'dar-al-funoon': darAlFunoon, 'markaz-station': markazStation };
+  const BESPOKE = { limad, interlock, 'markaz-residence': markazResidence, 'one-maryah': oneMaryah, guggenheim, 'zayed-museum': zayedMuseum, 'dar-al-funoon': darAlFunoon, 'markaz-station': markazStation, equinox, school };
 
   function buildParts(p) {
     const r = rng(p.id || p.name || 'x');
@@ -361,10 +417,10 @@
     else if (style === 'transport') station(out, p, r);
     else if (style === 'cultural') cultural(out, p, r);
     else if (style === 'mixed' && p.renderH <= 25) podium(out, p, r);
-    else if (p.renderH <= 45 && style === 'residential') midrise(out, p, r);
+    else if (p.renderH <= 45 && style === 'residential') ((p.footprint?.widthM || 0) >= 50 ? courtyard : midrise)(out, p, r);
     else tower(out, p, r, style === 'office' ? 'office' : style === 'hotel' ? 'hotel' : 'residential');
     return out;
   }
 
-  window.BuildingModels = { buildParts, bespoke: Object.keys(BESPOKE) };
+  window.BuildingModels = { buildParts, bespoke: Object.keys(BESPOKE), palette: C };
 })();

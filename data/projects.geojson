@@ -1612,44 +1612,56 @@
     "coordinates": [
      [
       [
-       54.39849,
-       24.50364
+       54.42491,
+       24.48786
       ],
       [
-       54.39863,
-       24.4973
+       54.43658,
+       24.48292
       ],
       [
-       54.41293,
-       24.49724
+       54.45448,
+       24.48292
       ],
       [
-       54.4163,
-       24.49738
+       54.45669,
+       24.48311
       ],
       [
-       54.42153,
-       24.5006
+       54.46112,
+       24.4853
       ],
       [
-       54.42608,
-       24.51572
+       54.46132,
+       24.48548
       ],
       [
-       54.42457,
-       24.51582
+       54.46152,
+       24.48567
       ],
       [
-       54.39956,
-       24.5129
+       54.46333,
+       24.48805
       ],
       [
-       54.39893,
-       24.51166
+       54.46353,
+       24.48841
       ],
       [
-       54.39849,
-       24.50364
+       54.46353,
+       24.50141
+      ],
+      [
+       54.42833,
+       24.50141
+      ],
+      [
+       54.42491,
+       24.50123
+      ],
+      [
+       54.42491,
+       24.48786
       ]
      ]
     ]
@@ -1679,7 +1691,7 @@
       "url": "https://www.mediaoffice.abudhabi/en/crown-prince-news/khaled-bin-mohamed-bin-zayed-reviews-almarkaz-adgm-masterplan-to-support-expansion-of-abu-dhabis-financial-ecosystem/"
      }
     ],
-    "notes": "1.3m m² across three districts (Northern, Financial, Southern): 14,000+ homes, 120,000 m² L'IMAD Towers offices, 7 hotels, Etihad Rail station, 70-berth marina. Modon's 3D viewer labels the zone \"reem_north\". The outline, the ~60 estimated buildings and the 2036 end year are our estimates."
+    "notes": "Modon, Dec 2026: 1.3m m² across three districts (financial, northern, southern) plus beach, seed block, village and canal plaza; 14,000+ homes, 50,000+ residents; L'IMAD Towers (120,000 m² offices, ground broken); 7 hotels incl. the UAE's first Equinox; 3 retail destinations, 5 schools, 3 healthcare facilities; 1.5 km elevated green corridor, 6 km waterfront, 70-berth marina; Etihad Rail high-speed station (~30 min to Dubai). Site placed by overlaying Modon's masterplan on satellite imagery (Reem Island east, approximate). Individual buildings are estimates laid out on the masterplan's districts."
    }
   },
   {
@@ -1687,8 +1699,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     54.4119,
-     24.5034
+     54.434086,
+     24.492487
     ]
    },
    "properties": {
@@ -1705,8 +1717,8 @@
     "heightEstimated": true,
     "positionApprox": true,
     "footprint": {
-     "widthM": 45,
-     "depthM": 45,
+     "widthM": 46,
+     "depthM": 46,
      "rotationDeg": 0
     },
     "sources": [
@@ -1728,8 +1740,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     54.413,
-     24.50345
+     54.432502,
+     24.492487
     ]
    },
    "properties": {
@@ -1746,8 +1758,8 @@
     "heightEstimated": true,
     "positionApprox": true,
     "footprint": {
-     "widthM": 45,
-     "depthM": 45,
+     "widthM": 44,
+     "depthM": 44,
      "rotationDeg": 0
     },
     "sources": [
@@ -1769,8 +1781,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     54.4099,
-     24.506
+     54.437858,
+     24.491389
     ]
    },
    "properties": {
@@ -1787,8 +1799,8 @@
     "heightEstimated": true,
     "positionApprox": true,
     "footprint": {
-     "widthM": 38,
-     "depthM": 32,
+     "widthM": 40,
+     "depthM": 34,
      "rotationDeg": 0
     },
     "sources": [
@@ -1806,8 +1818,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     54.41058,
-     24.50698
+     54.436475,
+     24.491389
     ]
    },
    "properties": {
@@ -1824,8 +1836,8 @@
     "heightEstimated": true,
     "positionApprox": true,
     "footprint": {
-     "widthM": 38,
-     "depthM": 32,
+     "widthM": 42,
+     "depthM": 34,
      "rotationDeg": 0
     },
     "sources": [
@@ -1843,8 +1855,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     54.41343,
-     24.50519
+     54.431924,
+     24.495301
     ]
    },
    "properties": {
@@ -1856,12 +1868,12 @@
     "status": "planned",
     "completionYear": 2030,
     "completionLabel": "Not announced (est. 2030)",
-    "heightM": 18,
+    "heightM": 22,
     "heightEstimated": true,
     "positionApprox": true,
     "footprint": {
-     "widthM": 140,
-     "depthM": 60,
+     "widthM": 250,
+     "depthM": 90,
      "rotationDeg": 0
     },
     "sources": [
@@ -1950,8 +1962,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     54.41245,
-     24.50262
+     54.433281,
+     24.489947
     ]
    },
    "properties": {
@@ -1963,13 +1975,13 @@
     "status": "under_construction",
     "completionYear": 2030,
     "completionLabel": "With L'IMAD Towers (est. 2030)",
-    "heightM": 31,
+    "heightM": 34,
     "heightEstimated": true,
     "positionApprox": true,
     "model": "interlock",
     "footprint": {
-     "widthM": 150,
-     "depthM": 60,
+     "widthM": 380,
+     "depthM": 120,
      "rotationDeg": 0
     },
     "sources": [
@@ -1983,6 +1995,47 @@
      }
     ],
     "notes": "Stacked white lattice blocks with planted terraces at the foot of the L'IMAD Towers, labelled \"Interlock\" in Modon's skyline view. Massing is our interpretation of the render."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     54.430943,
+     24.492601
+    ]
+   },
+   "properties": {
+    "id": "almarkaz-equinox",
+    "name": "Equinox Hotel & Residences AlMarkaz",
+    "island": "al-reem",
+    "developer": "Modon / Equinox",
+    "type": "hotel",
+    "status": "announced",
+    "completionYear": 2030,
+    "completionLabel": "Announced Dec 2026; opening not announced (est. 2030)",
+    "floors": 40,
+    "heightM": 150,
+    "heightEstimated": true,
+    "positionApprox": true,
+    "footprint": {
+     "widthM": 40,
+     "depthM": 40,
+     "rotationDeg": 0
+    },
+    "sources": [
+     {
+      "title": "Modon – AlMarkaz ADGM masterplan announcement (7 Dec 2026)",
+      "url": "https://www.modon.com/about-modon/media-centre/details/2026/12/07/modon-announces-almarkaz-adgm-a-1.3-million-square-metre-masterplan-breaking-ground-on-limad-towers"
+     },
+     {
+      "title": "Modon World – AlMarkaz interactive 3D masterplan",
+      "url": "https://world.modon.com/abu-dhabi/AlMarkaz/?state=masterplan"
+     }
+    ],
+    "notes": "The UAE's first Equinox hotel, one of 7 hotels in AlMarkaz. Shown in Modon's masterplan as 'Equinox Residences' beside the L'IMAD Towers. Height estimated from the skyline render (white tower with horizontal bands).",
+    "model": "equinox"
    }
   }
  ]
